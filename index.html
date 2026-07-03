@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Happy Birthday Ney!</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+<div class="pixel-grid-bg" id="gridBg" aria-hidden="true"></div>
+
+<!-- ============ STAGE 1: BOOT SEQUENCE ============ -->
+<section id="boot-screen" class="boot-screen">
+  <div class="boot-content">
+    <div class="boot-spinner" aria-hidden="true">
+      <div class="spinner-pixel p1"></div>
+      <div class="spinner-pixel p2"></div>
+      <div class="spinner-pixel p3"></div>
+      <div class="spinner-pixel p4"></div>
+      <div class="spinner-pixel p5"></div>
+      <div class="spinner-pixel p6"></div>
+      <div class="spinner-pixel p7"></div>
+      <div class="spinner-pixel p8"></div>
+    </div>
+    <div class="boot-label">STARTING ENGINE</div>
+    <div class="boot-bar-track">
+      <div class="boot-bar-fill" id="bootBarFill"></div>
+    </div>
+    <div class="boot-pct" id="bootPct">0%</div>
+  </div>
+</section>
+
+<!-- ============ DISSOLVE TRANSITION OVERLAY ============ -->
+<canvas id="dissolveCanvas"></canvas>
+
+<!-- ============ MAIN SCROLLABLE FLOW (greeting -> rules only) ============ -->
+<main id="main-page">
+
+  <!-- STAGE 2: GREETING -->
+  <section id="greeting-stage" class="stage">
+    <div class="sparkle-field" id="sparkleField"></div>
+    <p class="eyebrow">PLAYER 2 HAS JOINED</p>
+    <h1 class="greeting-text" id="greetingText">Happy Birthday<br/>Neyyy! <span class="party-emoji">🎉</span></h1>
+    <p class="scroll-hint" id="scrollHint">scroll down ↓</p>
+  </section>
+
+  <!-- STAGE 3: RULES -->
+  <section id="rules-stage" class="stage">
+    <div class="rules-panel" id="rulesPanel">
+      <div class="hearts-field" id="heartsField"></div>
+      <p class="eyebrow">-</p>
+      <h2 class="rules-title">DISCLAIMER</h2>
+      <div class="pixel-dialogue">
+        <p>Record reaksi kamu dong :3</p>
+        <p>Reaksi ke website ini harus antara:</p>
+        <ul class="rules-list">
+          <li>rahang kamu di lantai,</li>
+          <li>nangis tersedu-tedu,</li>
+          <li>atau lompat-lompat excited.</li>
+        </ul>
+        <p>Quan will not accept anything in between.</p>
+        <p class="rules-soft">Bercanda beb,<br/>Semua itu opsional kok.<br/>Terserah kamu yaa.<br/>Yang penting hari ini hari kamu.</p>
+      </div>
+      <button class="pixel-btn" id="proceedBtn">iya qun iya...</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ GATED OVERLAY STAGES (only shown after previous step completes) ============ -->
+
+<!-- STAGE 4: RACE GAME -->
+<section id="race-stage" class="stage-overlay">
+  <div class="race-wrap">
+    <p class="eyebrow">FINAL CHALLENGE</p>
+    <div class="hud-label">JADI RED BULL DRIVER DULU!</div>
+    <canvas id="raceCanvas" width="800" height="360"></canvas>
+    <div class="countdown-overlay" id="countdownOverlay"></div>
+    <button class="pixel-btn small" id="boostBtn">TAP TO BOOST</button>
+  </div>
+</section>
+
+<!-- STAGE 5: VICTORY -->
+<section id="victory-stage" class="stage-overlay">
+  <canvas id="confettiCanvas"></canvas>
+  <div class="victory-popup" id="victoryPopup">
+    <div class="trophy">🏆</div>
+    <h2>You Win!</h2>
+    <p>There's something Quan prepared for you</p>
+    <div class="victory-buttons">
+      <button class="pixel-btn" id="viewVideoBtn">View Video</button>
+      <button class="pixel-btn ghost" id="laterBtn">Later</button>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 6: FINAL QUESTION / ENDING -->
+<section id="final-stage" class="stage-overlay">
+  <canvas id="endingCanvas"></canvas>
+  <div class="final-panel" id="finalPanel">
+    <h2>Mau di upload di ig mana?</h2>
+    <div class="victory-buttons">
+      <button class="pixel-btn" id="firstBtn">First Quan</button>
+      <button class="pixel-btn ghost" id="secondBtn">Second</button>
+    </div>
+  </div>
+<div class="ending-message" id="endingMessage">
+  <p>Hey, Ney.</p>
+
+  <p>
+    Makasih banyak ya. Makasih udah jadi waketos yang selalu bisa aku andelin,
+    udah nemenin aku di masa-masa paling hancur, tetap ada di samping aku,
+    dan sekuat itu ngadepin aku.
+  </p>
+
+  <p>
+    Makasih udah nerima aku sebagai teman, udah jadi partner lombaku.
+    Kita lomba-lomba lagi ya? Aku belum pernah nemu orang yang senyaman kamu
+    buat diajak kerja bareng.
+  </p>
+
+  <p>
+    Aku kagum sama ketahanan kamu, cara kamu ngatur stres, sifat humble kamu,
+    bahkan gengsi kamu yang khas. Walaupun kita sering beda pendapat atau sama-sama
+    keras kepala, aku nggak pernah berhenti menghargai kamu.
+  </p>
+
+  <p>
+    Aku sayang banget sama kamu, Ney. Aku juga sayang sama Balqis.
+    Aku ngerasa jadi salah satu orang paling beruntung karena bisa ada di samping kalian.
+  </p>
+
+  <p>
+    Semoga kita sama-sama cepet dapet tempat magang yang bagus, semua usaha kita
+    terbayar, dan suatu hari nanti kita benar-benar jadi orang sukses.
+  </p>
+
+  <p>
+    Semoga di umur yang baru ini kamu selalu dikasih kesehatan, ketenangan,
+    kebahagiaan, rezeki, dan orang-orang yang tulus di sekeliling kamu.
+    Jangan pernah kehilangan khas yang bikin kamu jadi Nael yang aku kenal.
+  </p>
+
+  <p>Maaf dan terima kasih ya, neyy</p>
+
+  <p>
+    <em>May your new age treat you kindly, bring you closer to every dream you have,
+    and remind you how deeply appreciated you are.</em>
+  </p>
+
+  <p><strong>Once more, Happy Birthday!</strong></p>
+</div>
+</section>
+
+<!-- ============ VIDEO MODAL ============ -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-box pixel-window">
+    <div class="modal-titlebar">
+      <span>birthday.mp4</span>
+      <button class="modal-close" id="closeModalBtn">X</button>
+    </div>
+    <div class="modal-body">
+      <video id="birthdayVideo" playsinline controls>
+        <source src="assets/birthday.mp4" type="video/mp4" />
+      </video>
+      <div class="video-fallback" id="videoFallback">
+        <p>🎬 Drop your <code>birthday.mp4</code> file into <code>assets/</code> to play it here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
